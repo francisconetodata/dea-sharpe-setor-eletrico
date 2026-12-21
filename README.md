@@ -22,6 +22,7 @@ Aplicativo web em Django desenvolvido na dissertação **"Desenvolvimento de Pla
 | `stocks/` | Configuração do projeto Django (`settings.py`, `urls.py`, `wsgi.py`) |
 | `stockanalysis/views.py` | Páginas e downloads da aplicação |
 | `stockanalysis/wallet.py` | Núcleo do método: `mark_carteira` (DEA, Sharpe, simulação e gráficos) |
+| `stockanalysis/db.py` | Conexão com o banco e consultas parametrizadas |
 | `stockanalysis/pydea/` | Implementação do modelo DEA (`DEAProblem`), adaptada de biblioteca de código aberto |
 | `stockanalysis/atualizar_db.py` | Atualização das cotações no banco |
 | `stockanalysis/models.py`, `forms.py`, `form.py` | Modelos de dados e formulários |
@@ -66,16 +67,37 @@ O `Procfile` e o `runtime.txt` já estão configurados (`gunicorn stocks.wsgi`).
 ## Reprodutibilidade dos resultados
 
 - Formação das carteiras: 01/01/2010 a 01/01/2020; simulação fora da amostra até 01/01/2022; taxa livre de risco informada na tela.
-- O sorteio das 4.500 carteiras aleatórias depende da semente do gerador; para repetir resultados idênticos, fixe a semente antes da simulação.
+- O sorteio das 4.500 carteiras aleatórias depende da semente do gerador; para repetir resultados idênticos, use `mark_carteira(..., semente=42)`.
 - Dados do Yahoo Finance podem ser revisados pela fonte; por isso o banco `db.sqlite3` é parte do material.
 
 ## Limitações conhecidas
 
 - Foco no setor elétrico brasileiro e em um único período de simulação.
 - Betas negativos ou próximos de zero entram como entrada do DEA sem tratamento específico.
-- Consultas SQL usam interpolação de texto com valores vindos de formulários validados; para uso público, migrar para consultas parametrizadas.
-- O código é acadêmico e não constitui recomendação de investimento.
+- O código é acadêmico e não constitui recomendação de investimento (veja o aviso legal abaixo).
+
+## Aviso legal e cuidados de uso
+
+**Finalidade acadêmica.** Este software foi desenvolvido como parte de uma dissertação de mestrado, com fins exclusivamente educacionais e de pesquisa. Os resultados refletem um método, um conjunto de ações e um período específicos, e não devem ser generalizados.
+
+**Não é recomendação de investimento.** Nada neste repositório, no aplicativo, na dissertação ou nos resultados constitui recomendação, oferta, consultoria ou análise de valores mobiliários, nem sugestão para comprar, vender ou manter qualquer ativo. O autor não é analista, consultor ou gestor de investimentos registrado. Decisões de investimento devem ser tomadas pelo próprio investidor, com orientação de profissional habilitado e autorizado.
+
+**Rentabilidade passada não garante rentabilidade futura.** Os resultados apresentados vêm de simulações com dados históricos. Investimentos em renda variável envolvem risco, inclusive de perda total do capital investido. As simulações não consideram custos de transação, corretagem, impostos, liquidez, impacto de mercado nem rebalanceamento.
+
+**Sem garantias.** O software é fornecido "no estado em que se encontra" ("as is"), sem garantia de qualquer natureza, expressa ou implícita, incluindo, sem limitação, garantias de adequação a um fim específico, de exatidão, de disponibilidade ou de ausência de erros.
+
+**Limitação de responsabilidade.** Na máxima extensão permitida pela lei, o autor, o orientador e a Universidade Federal de Minas Gerais não se responsabilizam por perdas, danos ou prejuízos, diretos ou indiretos, financeiros ou de outra natureza, decorrentes do uso, da impossibilidade de uso ou da interpretação do software, dos dados ou dos resultados. Todo uso é por conta e risco do usuário.
+
+**Dados de terceiros.** Os preços e índices (por exemplo, Ibovespa e IEE) vêm de fontes públicas, como o Yahoo Finance, e pertencem aos seus respectivos titulares. Podem conter erros, atrasos ou revisões, e seu uso está sujeito aos termos de cada fonte. Os nomes de empresas e índices são citados apenas para identificação. Este projeto não tem vínculo, patrocínio ou endosso da B3 nem das empresas citadas.
+
+**Segurança.** Não grave senhas, chaves ou tokens no código nem em arquivos versionados. Antes de publicar o aplicativo na internet, defina `DJANGO_DEBUG=False`, uma `DJANGO_SECRET_KEY` própria e os hosts permitidos. O projeto não foi submetido a auditoria de segurança.
+
+**Privacidade.** O aplicativo não foi projetado para coletar dados pessoais além do usuário de acesso. Quem o hospedar é responsável por cumprir a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e demais normas aplicáveis.
+
+**Licença.** O uso, a cópia e a modificação do código dependem da licença indicada no arquivo `LICENSE`. Enquanto nenhuma licença for definida, todos os direitos são reservados ao autor.
+
+**Citação.** Ao usar este código ou seus resultados em trabalhos, cite a fonte conforme a seção "Como citar".
 
 ## Como citar
 
-PEREIRA NETO, Francisco de Assis. **Plataforma web DEA + Índice de Sharpe**: código da dissertação de mestrado. Belo Horizonte: UFMG, 2026. Disponível em: <https://github.com/SEU-USUARIO/dea-sharpe-setor-eletrico> (DOI: a preencher após o depósito).
+PEREIRA NETO, Francisco de Assis. **Plataforma web DEA + Índice de Sharpe**: código da dissertação de mestrado. Belo Horizonte: UFMG, 2026. Disponível em: <https://github.com/francisconetodata/dea-sharpe-setor-eletrico> (DOI: a preencher após o depósito).
