@@ -2,10 +2,6 @@
 
 Aplicativo web em Django desenvolvido na dissertação **"Desenvolvimento de Plataforma Web para Análise de Portfólios de Investimentos de Empresas do Setor Elétrico, Usando Análise DEA Combinada com Otimização do Índice de Sharpe"**.
 
-- **Autor:** Francisco de Assis Pereira Neto
-- **Orientador:** Prof. Dr. Marcelo Azevedo Costa
-- **Programa:** Pós-Graduação em Engenharia de Produção (PPGEP), Universidade Federal de Minas Gerais (UFMG)
-- **Área de concentração:** Modelagem Estocástica e Simulação
 
 ## O que o aplicativo faz
 
